@@ -1,13 +1,13 @@
 # How a project thread ends: Product Requirements Document
 
-In a claude.ai project, every thread ends in a known state, and the project chat brings to the owner only what is his. The
-chat behaves as the main session of a terminal does.
+The target: in a claude.ai project, every thread ends in a known state, and the project chat brings to the owner only what is
+his. The chat behaves as the main session of a terminal does. **None of this is how phw works yet.**
 
 - **Status:** interview done on 2027-01-02, one decision at a time. The decisions are in section 3. What the agents propose
   on top of them is marked *proposed*.
 - **Parent document:** [the project requirements document](mhw-product-requirements-document-project.md). Nothing here
   weakens the personal policy floor, a hold, a verdict or a merge rule.
-- **Evidence level:** everything here is *written*. Nothing is built, installed, loaded or enforced. What will carry it is
+- **Evidence level:** on 2027-01-02, everything here is *written*. Nothing is built, installed, loaded or enforced. What will carry it is
   instructions in skills, so nothing will enforce it either.
 
 ## 1. The problem
@@ -25,19 +25,22 @@ With subagents and a main session in the terminal, this did not happen.
 | A promised next step is never taken | nobody reads a stopped thread again | five threads idle since 26 and 27 December were read: four closed only after the project chat wrote to them |
 
 In the terminal a subagent returns its result and ends, and the main session goes on, closes or asks. In a project the thread
-outlives its result, and nobody was given that role.
+outlives its result, and nobody was given that role. The one exception is a drain:
+there, when a thread finishes, the chat reads the state again and opens the next Issue.
 
 ## 2. What the product already does
 
 From [the vendor's documentation](https://code.claude.com/docs/en/claude-projects), read on 2027-01-02:
 
 - The side panel lists threads by state. The states belong to the app: phw cannot change their meaning.
-- A thread can be resolved and reopened, by the person or by Claude.
+- A person can resolve a thread and reopen it, from its menu. Claude resolves one "once you've taken the last step", such as merging
+  its pull request.
 - **A thread with no activity for a week is resolved automatically.** The page does not say that what was left is recorded.
 - *Ready for review* is a thread whose pull request is open and awaits review. This may be why a thread that only waited for a
   test run, with a throwaway pull request open, showed that state. Not proven.
 
-Seen in this project on 2027-01-02: a resolved thread reopened itself after a message from the chat, and the decision card of a
+Seen in this project on 2027-01-02: threads resolved themselves with no last step of the owner, one that was resolved reopened itself
+after a message from the chat, and the decision card of a
 thread also appeared in the project chat.
 
 So phw builds no panel, no scheduler and no state of its own. It uses resolve, reopen, messages, scheduled checks and the card.
@@ -81,8 +84,8 @@ A thread never ends a turn with nothing running and no ending. A dispatched agen
 
 - So an open thread is either working or waiting for the owner.
 - **The return** is a scheduled check, also where the date is not known: it looks for the event and schedules itself again, further
-  apart each time. A watched pull request also serves. By the documentation, nothing else wakes an idle project. Whether either wakes
-  a resolved thread is not known (section 7).
+  apart each time. A watched pull request also serves. The documentation gives these two, and a thread that waits on a usage limit, as
+  examples of what wakes an idle project; a release is not among them. Whether either wakes a resolved thread is not known (section 7).
 - *Proposed:* the first words of a *closed, waiting* message say that the work is **not** finished, because of the risk in decision 5.
 
 ### 4.2 The project chat
@@ -118,8 +121,9 @@ A thread never ends a turn with nothing running and no ending. A dispatched agen
 
 ### 4.5 What does not change
 
-Settling a thread gives no new authority. Merges, releases, holds, `ready`, production and the acts that wait for the owner stay as
-they are. Closing a thread closes no Issue and no pull request.
+Decision 6 is the one change of authority: what is left over is filed without asking, and a sensitive leftover is not put to the
+owner as a question. Nothing else changes. Merges, releases, holds, `ready`, production and the acts that wait for the owner stay as they
+are. Closing a thread closes no Issue and no pull request.
 
 ## 5. Where it lives
 
