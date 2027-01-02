@@ -964,6 +964,7 @@ stops part-way is offered for rollback by the next `phw install`, like any other
 - [Product Requirements Document](docs/mhw-product-requirements-document-project.md)
 - [CLI native baseline requirements](docs/mhw-product-requirements-document-cli-native-baseline.md) (v11)
 - [Cloud environments requirements](docs/mhw-product-requirements-document-cloud-environments.md)
+- [How a project thread ends](docs/phw-product-requirements-document-thread-endings.md), requirements
 - [Agent harness baseline vocabulary](docs/harness-baseline.md)
 - [Local persistence inventory](docs/persistence-inventory.md)
 - [Support script deprecation evaluation](docs/script-deprecation-evaluation.md)
