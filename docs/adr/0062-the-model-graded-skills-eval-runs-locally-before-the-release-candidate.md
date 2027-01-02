@@ -1,6 +1,6 @@
 # ADR-0062: The model-graded skills eval runs locally before the release candidate, and only informs
 
-- **Status:** ~~proposed~~ accepted; amended 2026-12-31: the cases of the brief test each version's own brief, and a change of the brief starts the comparison. The 2026-12-31 amendment is proposed, for the owner's acceptance. (Amended 2026-12-29, an open pull request of this repository gets the status once its tests run completes, and it says why nothing was judged. Amended 2026-12-26, CI runs it when a skill or an agent changes, and a worse skill is red. First amended 2026-12-24; [#758](https://github.com/tedeuxx/mhw/issues/758); ratified by the owner on 2026-12-19, [«Roda no cloud»](https://github.com/tedeuxx/mhw/issues/692#issuecomment-7870230847), with one change: `quality-assurance` runs the eval in a Claude Code cloud session before each release candidate and posts the result on its pull request, still informing only; whether it fits in the cloud VM is to measure, in [#699](https://github.com/tedeuxx/mhw/issues/699)). The rule is the owner's decision D1
+- **Status:** ~~proposed~~ accepted; amended 2026-12-31: the cases of the brief test each version's own brief, and a change of the brief starts the comparison. ~~The 2026-12-31 amendment is proposed, for the owner's acceptance.~~ The owner accepted it on 2027-01-02 ([the record of his choice](https://github.com/tedeuxx/phw/issues/910#issuecomment-8312398631)). (Amended 2026-12-29, an open pull request of this repository gets the status once its tests run completes, and it says why nothing was judged. Amended 2026-12-26, CI runs it when a skill or an agent changes, and a worse skill is red. First amended 2026-12-24; [#758](https://github.com/tedeuxx/mhw/issues/758); ratified by the owner on 2026-12-19, [«Roda no cloud»](https://github.com/tedeuxx/mhw/issues/692#issuecomment-7870230847), with one change: `quality-assurance` runs the eval in a Claude Code cloud session before each release candidate and posts the result on its pull request, still informing only; whether it fits in the cloud VM is to measure, in [#699](https://github.com/tedeuxx/mhw/issues/699)). The rule is the owner's decision D1
   ([#531, 2026-11-20](https://github.com/tedeuxx/mhw/issues/531#issuecomment-7050884946)); ~~this record of it
   waits for his ratification.~~
 - **Deciders:** the owner, answering D1 on #531 with *"Local antes do RC"* ("Local, before the release
@@ -361,7 +361,8 @@ message with other words reads as the generic reason.
 
 ## Amendment 2026-12-31: the cases of the brief test each version's own brief (#910)
 
-**Proposed until the owner accepts it.** He confirmed the plan of the sprint that holds this item; the mechanism below is the builder's
+~~**Proposed until the owner accepts it.**~~ **Accepted 2027-01-02, on a decision card** ([the record of his choice](https://github.com/tedeuxx/phw/issues/910#issuecomment-8312398631)).
+He confirmed the plan of the sprint that holds this item; the mechanism below is the builder's
 ([#910](https://github.com/tedeuxx/phw/issues/910)). The code acts once it is on `main`.
 
 **Context.** The seven `brief-*` cases did not protect the brief (`global/AGENTS.md`), which every session starts from. A change of it
@@ -398,5 +399,10 @@ which the staged plugin has, so its cases may pass with the rule gone from the b
 and no case exercises an agent. Any figure taken on the old `brief-*` cases is void.
 
 **Evidence level: written and tested.** Against a local stand-in for the API, Claude Code 2.1.355 received each version's brief, byte for
-byte, in the system prompt of its `brief-*` case, and none in a `github-*` case. **No run against a model:** whether a removed rule turns
-a case red is to be measured after the release, and is recorded on [#910](https://github.com/tedeuxx/phw/issues/910).
+byte, in the system prompt of its `brief-*` case, and none in a `github-*` case. ~~**No run against a model:** whether a removed rule turns
+a case red is to be measured after the release, and is recorded on [#910](https://github.com/tedeuxx/phw/issues/910).~~
+
+**Measured 2027-01-02, in one run against a model** ([the table](https://github.com/tedeuxx/phw/issues/910#issuecomment-8311284247)). With three rules removed
+from the brief, the status was red, on one case: `brief-labelled-references`, from 1.00 to 0.27. The six cases of the other two rules, *Where work
+runs* and *Work that belongs to another repository*, stayed green: in this run the loss of either was not noticed. Their repair is [#951](https://github.com/tedeuxx/phw/issues/951). The run cost USD 40.12 at
+list price, both versions, with 17 cases.
