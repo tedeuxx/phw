@@ -394,7 +394,7 @@ same.
 **Consequences.** Good: an edit that weakens a tested rule can turn a case red. Bad: a change of the brief alone runs every case on both
 versions, the ones that cannot differ included, until the selection by what changed of
 [#895](https://github.com/tedeuxx/phw/issues/895) exists. The brief adds about 16,000 characters to each run of seven cases, so a comparison
-costs more; ~~how much is not measured,~~ and the ceiling is unchanged. The rule on another repository's work is also in the `new-issue` skill,
+costs more; how much is not measured, and the ceiling is unchanged. The rule on another repository's work is also in the `new-issue` skill,
 which the staged plugin has, so its cases may pass with the rule gone from the brief. The cases cover three rules of the brief, not all of it,
 and no case exercises an agent. Any figure taken on the old `brief-*` cases is void.
 
@@ -404,5 +404,5 @@ a case red is to be measured after the release, and is recorded on [#910](https:
 
 **Measured 2027-01-02, in one run against a model** ([the table](https://github.com/tedeuxx/phw/issues/910#issuecomment-8311284247)). With three rules removed
 from the brief, the status was red, on one case: `brief-labelled-references`, from 1.00 to 0.27. The six cases of the other two rules, *Where work
-runs* and *Work that belongs to another repository*, stayed green, so the loss of either is not noticed today. The run cost USD 40.12 at list price,
-both versions, with 17 cases.
+runs* and *Work that belongs to another repository*, stayed green: in this run the loss of either was not noticed. Their repair is [#951](https://github.com/tedeuxx/phw/issues/951). The run cost USD 40.12 at
+list price, both versions, with 17 cases.
